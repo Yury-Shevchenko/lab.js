@@ -1,24 +1,56 @@
 {
-  "title": "lab.js: A free, open, online experiment builder",
-  "creators": [{
-    "name": "Henninger, Felix",
-    "affiliation": "University of Koblenz-Landau",
-    "orcid": "0000-0002-7730-9511"
-  }, {
-    "name": "Shevchenko, Yury",
-    "affiliation": "University of Mannheim"
-  }, {
-    "name": "Mertens, Ulf",
-    "affiliation": "University of Heidelberg"
-  }, {
-    "name": "Kieslich, Pascal J.",
-    "affiliation": "University of Mannheim",
-    "orcid": "0000-0002-0853-9364"
-  }, {
-    "name": "Hilbig, Benjamin E.",
-    "affiliation": "University of Koblenz-Landau"
-  }],
-  "description": "<strong>lab.js makes it easy to build experiments for both online and in-laboratory data collection.</strong>. It provides a visual interface for constructing studies, and a powerful Javascript library for stimulus presentation and response collection.",
+  "title": "lab.js: A free, open, online study builder (Open Lab fork)",
   "upload_type": "software",
-  "access_right": "open"
+  "description": "<p><strong>Open Lab's fork of lab.js</strong> (branch <code>openlab</code>), which serves the study builder at <a href=\"https://builder.open-lab.online\">builder.open-lab.online</a>. lab.js is a library and a graphical builder for behavioural experiments in the browser, for online and laboratory data collection. The fork builds on the original lab.js (<a href=\"https://github.com/FelixHenninger/lab.js\">FelixHenninger/lab.js</a>, version 23.0.0-alpha9) and adds the fixes and the Open Lab integration listed in CHANGELOG.md.</p><p>The lab.js library (packages/library) is licensed under the Apache License 2.0; the builder (packages/builder) under the GNU Affero General Public License 3.0.</p>",
+  "creators": [
+    {
+      "name": "Henninger, Felix",
+      "affiliation": "University of Koblenz-Landau",
+      "orcid": "0000-0002-7730-9511"
+    },
+    {
+      "name": "Shevchenko, Yury",
+      "affiliation": "University of Mannheim"
+    },
+    {
+      "name": "Mertens, Ulf",
+      "affiliation": "University of Heidelberg"
+    },
+    {
+      "name": "Kieslich, Pascal J.",
+      "affiliation": "University of Mannheim",
+      "orcid": "0000-0002-0853-9364"
+    },
+    {
+      "name": "Hilbig, Benjamin E.",
+      "affiliation": "University of Koblenz-Landau"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Open Lab Online UG (haftungsbeschränkt)",
+      "type": "ContactPerson"
+    }
+  ],
+  "license": "AGPL-3.0-only",
+  "access_right": "open",
+  "keywords": [
+    "online experiments",
+    "experiment builder",
+    "behavioural research",
+    "psychology",
+    "lab.js"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.597045",
+      "relation": "isDerivedFrom",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "10.3758/s13428-019-01283-5",
+      "relation": "isDocumentedBy",
+      "resource_type": "publication-article"
+    }
+  ]
 }
