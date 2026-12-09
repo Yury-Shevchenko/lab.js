@@ -33,6 +33,37 @@ const HelpHint = () =>
     </p>
   </Hint>
 
+// The builder is licensed under the AGPL, so anyone using it over the network
+// can get its source. Keep this link pointing at the branch that is deployed.
+const SOURCE_URL = 'https://github.com/Yury-Shevchenko/lab.js/tree/openlab'
+
+const SourceHint = () =>
+  <Hint
+    target={ ({ id, onClick }) =>
+      <span id={ id } onClick={ onClick } style={{ cursor: 'pointer' }}>
+        Source code
+      </span>
+    }
+    title="Source code and licences"
+  >
+    <p className="mt-1">
+      This builder runs Open Lab's fork of <code>lab.js</code>. Its source code is public: the <code>openlab</code> branch of <a className="font-weight-bold" href={ SOURCE_URL } target="_blank" rel="noopener noreferrer">github.com/Yury-Shevchenko/lab.js</a>.
+    </p>
+    <p>
+      The builder is licensed under the <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener noreferrer">GNU Affero General Public License 3.0</a>, the <code>lab.js</code> library under the <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache License 2.0</a>.
+    </p>
+    <Button
+      size="sm" block
+      color="primary" outline
+      className="mb-2"
+      href={ SOURCE_URL }
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      View the source code
+    </Button>
+  </Hint>
+
 const _ImprintHint = ({ showModal }) =>
   <Hint
     target={ ({ id, onClick }) =>
@@ -72,6 +103,7 @@ const ImprintHint = connect(null, mapDispatchToProps)(_ImprintHint)
 export const Imprint = () =>
   <small className="text-muted">
     <HelpHint /> ·{' '}
+    <SourceHint /> ·{' '}
     <ImprintHint />
   </small>
 
