@@ -72,11 +72,14 @@ const addJatosIntegration = (state) => {
 
   // TODO: This is probably not the most elegant way to
   // achieve integration -- possibly a plugin would be nicer?
+  // The data are complete once the root component is locked. (lab.js 23
+  // has no `epilogue` event and no `options.datastore`, which this hook
+  // used before; the study then ended without sending data to JATOS.)
   state.components.root.hooks.push({
     title: 'JATOS integration',
-    message: 'epilogue',
+    message: 'lock',
     code: stripIndent`
-      var resultJson = study.options.datastore.exportJson();
+      var resultJson = this.global.datastore.exportJson();
       jatos.submitResultData(resultJson, jatos.startNextComponent);
     `
   })
