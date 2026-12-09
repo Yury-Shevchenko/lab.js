@@ -7,7 +7,8 @@ const ExternalContent = ({ url }) => {
 
   const load = async (url) => {
     try {
-      const response = await fetch(url)
+      // Revalidate, so that an updated notice is shown after a deploy
+      const response = await fetch(url, { cache: 'no-cache' })
       const content = await response.text()
       setState({ state: 'loaded', content })
     } catch (error) {
