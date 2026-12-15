@@ -3,7 +3,9 @@ import { Plugin } from '../base/plugin'
 
 export default class Submit implements Plugin {
   async handle(context: Component, event: string) {
-    if (event === 'after:end' && context.global.datastore) {
+    // lab.js 23 emits no after:end; lock follows the end of the study,
+    // once its data are complete (as in the PostMessage plugin)
+    if (event === 'lock' && context.global.datastore) {
       const form = document.querySelector(
         'form[name="labjs-data"]',
       ) as HTMLFormElement

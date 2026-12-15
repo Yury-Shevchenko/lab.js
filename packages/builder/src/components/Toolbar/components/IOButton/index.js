@@ -15,7 +15,7 @@ import Icon from '../../../Icon'
 import { fromJSON } from '../../../../logic/io/load'
 import { stateToDownload, stateToJSON } from '../../../../logic/io/save'
 import downloadStaticLocal from '../../../../logic/io/export/modifiers/local'
-
+import downloadStaticJatos from '../../../../logic/io/export/modifiers/jatos'
 import { downloadSidecar as downloadPsychDS } from '../../../../logic/metadata/psych-ds'
 
 const RESEARCHER_URL =
@@ -201,6 +201,70 @@ const IOButton = () => {
             Upload to Open Lab…
           </DropdownItem>
         )}
+        <DropdownItem
+          onClick={() =>
+            store.dispatch({
+              type: 'SHOW_MODAL',
+              modalType: 'EXPORT_PHP',
+              modalProps: {},
+            })
+          }
+        >
+          Generic web host… <span className="text-muted">(PHP backend)</span>
+        </DropdownItem>
+        <DropdownItem
+          onClick={() =>
+            store.dispatch({
+              type: 'SHOW_MODAL',
+              modalType: 'EXPORT_NETLIFY',
+              modalProps: {},
+            })
+          }
+        >
+          Upload to Netlify…{' '}
+          <span className="text-muted">(cloud provider)</span>
+        </DropdownItem>
+        <DropdownItem divider />
+        <DropdownItem header>Export as integration</DropdownItem>
+        <DropdownItem
+          onClick={() =>
+            store.dispatch({
+              type: 'SHOW_MODAL',
+              modalType: 'EXPORT_PM',
+              modalProps: {},
+            })
+          }
+        >
+          Generic survey tools…{' '}
+          <span className="text-muted">(Qualtrics, etc.)</span>
+        </DropdownItem>
+        <DropdownItem onClick={() => downloadStaticJatos(store.getState())}>
+          JATOS{' '}
+          <span className="text-muted">
+            (Just Another Tool for Online Studies)
+          </span>
+        </DropdownItem>
+        {/* Pavlovia stays hidden: its plugin (lib/labjs-pavlovia-3.x.js, served
+            by pavlovia.org) saves data on the `after:end` event through
+            `options.datastore`, and lab.js 23 has neither, so an exported
+            study would run without saving any data. */}
+        <DropdownItem
+          onClick={() =>
+            store.dispatch({
+              type: 'SHOW_MODAL',
+              modalType: 'EXPORT_EXPFACTORY',
+              modalProps: {},
+            })
+          }
+        >
+          The Experiment Factory… <span className="text-muted">(v3)</span>
+        </DropdownItem>
+        <DropdownItem divider />
+        <DropdownItem header>Generate metadata</DropdownItem>
+        <DropdownItem onClick={() => downloadPsychDS(store.getState())}>
+          Psych-DS sidecar template{' '}
+          <span className="text-muted">(JSON-LD)</span>
+        </DropdownItem>
       </DropdownMenu>
     </ButtonDropdown>
   )
