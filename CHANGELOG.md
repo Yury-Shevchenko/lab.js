@@ -9,13 +9,17 @@ whose library and builder are version 23.0.0-alpha9. Upstream has had no
 commits since (checked 15 December 2026). This file lists everything the branch
 adds; numbers in parentheses are pull requests in this repository. Upstream's
 own releases are archived on Zenodo under
-[10.5281/zenodo.597045](https://doi.org/10.5281/zenodo.597045).
+[10.5281/zenodo.597045](https://doi.org/10.5281/zenodo.597045), the releases of
+this fork under
+[10.5281/zenodo.25238585](https://doi.org/10.5281/zenodo.25238585).
 
 Participants on Open Lab run studies on Open Lab's own copy of lab.js 20.2.4, so
 the library changes below reach only the builder's preview and studies exported
 from the builder.
 
 ## 23.0.0-alpha9-openlab.1 (2026-12-15)
+
+Archived on Zenodo: [10.5281/zenodo.25238586](https://doi.org/10.5281/zenodo.25238586).
 
 ### Open Lab integration (builder)
 
