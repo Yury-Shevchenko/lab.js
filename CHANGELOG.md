@@ -15,7 +15,7 @@ Participants on Open Lab run studies on Open Lab's own copy of lab.js 20.2.4, so
 the library changes below reach only the builder's preview and studies exported
 from the builder.
 
-## 23.0.0-alpha9-openlab.1 (2026-12-16)
+## 23.0.0-alpha9-openlab.1 (2026-12-15)
 
 ### Open Lab integration (builder)
 

@@ -8,7 +8,7 @@ message: >-
 type: software
 title: 'lab.js: A free, open, online study builder (Open Lab fork)'
 version: 23.0.0-alpha9-openlab.1
-date-released: '2026-12-16'
+date-released: '2026-12-15'
 authors:
   - given-names: Felix
     family-names: Henninger
