@@ -1,5 +1,6 @@
 {
   "title": "lab.js: A free, open, online study builder (Open Lab fork)",
+  "version": "23.0.0-alpha9-openlab.1",
   "upload_type": "software",
   "description": "<p><strong>Open Lab's fork of lab.js</strong> (branch <code>openlab</code>), which serves the study builder at <a href=\"https://builder.open-lab.online\">builder.open-lab.online</a>. lab.js is a library and a graphical builder for behavioural experiments in the browser, for online and laboratory data collection. The fork builds on the original lab.js (<a href=\"https://github.com/FelixHenninger/lab.js\">FelixHenninger/lab.js</a>, version 23.0.0-alpha9) and adds the fixes and the Open Lab integration listed in CHANGELOG.md.</p><p>The lab.js library (packages/library) is licensed under the Apache License 2.0; the builder (packages/builder) under the GNU Affero General Public License 3.0.</p>",
   "creators": [
@@ -9,8 +10,7 @@
       "orcid": "0000-0002-7730-9511"
     },
     {
-      "name": "Shevchenko, Yury",
-      "affiliation": "University of Mannheim"
+      "name": "Shevchenko, Yury"
     },
     {
       "name": "Mertens, Ulf",

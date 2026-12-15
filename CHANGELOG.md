@@ -6,7 +6,7 @@ at https://builder.open-lab.online.
 
 The fork starts from upstream `main` at commit `b8206ad7` (30 October 2025),
 whose library and builder are version 23.0.0-alpha9. Upstream has had no
-commits since (checked 9 December 2026). This file lists everything the branch
+commits since (checked 15 December 2026). This file lists everything the branch
 adds; numbers in parentheses are pull requests in this repository. Upstream's
 own releases are archived on Zenodo under
 [10.5281/zenodo.597045](https://doi.org/10.5281/zenodo.597045).
@@ -15,7 +15,7 @@ Participants on Open Lab run studies on Open Lab's own copy of lab.js 20.2.4, so
 the library changes below reach only the builder's preview and studies exported
 from the builder.
 
-## 23.0.0-alpha9-openlab.1 (not yet released)
+## 23.0.0-alpha9-openlab.1 (2026-12-16)
 
 ### Open Lab integration (builder)
 
@@ -28,12 +28,21 @@ from the builder.
 - The upload dialog says that the study arrives on Open Lab as a task (#4).
 - The assembled study also carries its component tree as a serialised
   expression (`studyTree`), which Open Lab's own assembler reads (2026-10-29).
-- Hidden in the user interface: the export targets other than Open Lab and
-  offline data collection (2026-04-26), and the Plugins tab of the study
-  options (2026-10-29). The code behind them is unchanged.
+- Hidden in the user interface: the Plugins tab of the study options
+  (2026-10-29) and the Pavlovia export (see Builder). The code behind them is
+  unchanged. The other export options, hidden since 2026-04-26, are back (#9).
 
 ### Builder
 
+- Footer: a link to the builder's source code, with its licences. The Legal
+  page shows Open Lab's legal notice (#8).
+- Save menu: the export options are back: generic web host, Netlify, generic
+  survey tools, JATOS, The Experiment Factory and the Psych-DS sidecar
+  template. Pavlovia stays hidden, because its plugin saves the data on an
+  event that lab.js 23 does not emit, so a study would run without saving
+  anything (#9).
+- JATOS export: the study sends its data to JATOS once it is complete. On
+  lab.js 23 the exported study ended without sending them (#9).
 - Preview: restarting a finished preview no longer asks "Leave site?"; closing
   the preview window still does (#1).
 - Preview: the builder asks the server for the preview's copy of the library
@@ -56,6 +65,9 @@ from the builder.
 
 ### Library
 
+- Submit plugin, used by the Netlify export: the data are submitted once the
+  study is complete (`lock`). Before, the plugin waited for an event that
+  lab.js 23 does not emit, and nothing was submitted (#9).
 - Canvas frame: placeholders in the frame's HTML context are filled in, as in
   the HTML frame (#2).
 - Timeline: placeholders (such as a sound file chosen with the file button)
