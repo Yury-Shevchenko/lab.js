@@ -80,6 +80,9 @@ export class FlipIterable {
     const sliceIterator = this.timelineIterable[Symbol.asyncIterator]()
     let currentStack: Component[] = []
     let lockPromises: Promise<any>[] = []
+    // Components removed by the last flip, until their lock is queued
+    // (which happens in the render frame of that flip)
+    let awaitingLock: Component[] = []
     let restartLeaf = false
 
     return {
@@ -88,7 +91,23 @@ export class FlipIterable {
       },
       next: async ({ flipData, context = {} }: IteratorInput) => {
         // Cancel any outstanding frame requests
-        this.renderFrameRequest && cancelAnimationFrame(this.renderFrameRequest)
+        if (this.renderFrameRequest) {
+          cancelAnimationFrame(this.renderFrameRequest)
+          this.renderFrameRequest = undefined
+
+          // The cancelled render frame would also have queued the lock
+          // of the components that the last flip removed. This happens
+          // if a component ends before its first frame, e.g. through
+          // a response right after the previous component's timeout.
+          // Lock them in the next frame instead, because otherwise
+          // this flip waits for their lock indefinitely.
+          const unlocked = awaitingLock
+          if (unlocked.length > 0) {
+            window.requestAnimationFrame(t => {
+              unlocked.map(c => c.lock?.({ timestamp: t }))
+            })
+          }
+        }
         this.showFrameRequest && cancelAnimationFrame(this.showFrameRequest)
 
         let oldStack = [...currentStack]
@@ -167,6 +186,7 @@ export class FlipIterable {
         lockPromises = cancelled.map(c =>
           c.internals.emitter.waitFor(EventName.lock),
         )
+        awaitingLock = cancelled
 
         // Queue render, show and lock calls for the upcoming frames
         // (note that this takes two frames, one for render and one for show)
@@ -186,6 +206,7 @@ export class FlipIterable {
               // TODO: Lock outgoing
               //outgoing.map(c => c.lock?.({ timestamp: t }))
             })
+            awaitingLock = []
             this.renderFrameRequest = undefined
           },
         )
