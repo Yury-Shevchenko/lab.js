@@ -17,6 +17,18 @@ Participants on Open Lab run studies on Open Lab's own copy of lab.js 20.2.4, so
 the library changes below reach only the builder's preview and studies exported
 from the builder.
 
+## Unreleased
+
+### Library
+
+- A screen that is answered before its first frame no longer stops the study.
+  This could happen with a key press within a few milliseconds of the screen
+  appearing, after a screen that ended with a timeout (such as a fixation
+  cross). The study then waited indefinitely for the previous screen to be
+  torn down, without an error message, and did not save the answered
+  screen's row. The row is now saved; it has no duration, because the screen
+  had not been drawn yet (#13).
+
 ## 23.0.0-alpha9-openlab.1 (2026-12-15)
 
 Archived on Zenodo: [10.5281/zenodo.25238586](https://doi.org/10.5281/zenodo.25238586).

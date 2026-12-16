@@ -1,6 +1,7 @@
 import { range } from 'lodash'
 
 import { Component } from '../core'
+import { Status } from '../base/component'
 import { Sequence } from './sequence'
 import { Screen as HTMLScreen } from '../html'
 import { Screen as CanvasScreen } from '../canvas'
@@ -124,4 +125,42 @@ it('Can rerun HTML content multiple times', async () => {
     await s.internals.controller.jump('rerun', { sender: s })
     expect(s.internals.controller.currentLeaf).toEqual(b)
   }
+})
+
+it('Moves on if a screen is answered before its first frame', async () => {
+  const a = new HTMLScreen({ id: 'a', content: 'a' })
+  const b = new HTMLScreen({
+    id: 'b',
+    content: 'b',
+    responses: { 'keypress(f)': 'f' },
+  })
+  const c = new HTMLScreen({ id: 'c', content: 'c' })
+
+  const s = new Sequence({
+    id: 's',
+    content: [a, b, c],
+  })
+
+  await s.run()
+
+  // End a as a timeout does: the flip to b then waits for
+  // the next animation frame to render b
+  await a.end('timeout', { timestamp: performance.now(), frameSynced: true })
+  expect(s.internals.controller.currentLeaf.id).toEqual('b')
+  expect(b.status).toEqual(Status.running)
+
+  // Answer b before that frame
+  const flip = s.internals.controller.waitFor('flip')
+  document
+    .querySelector('[data-labjs-section="main"]')!
+    .dispatchEvent(new KeyboardEvent('keypress', { key: 'f', bubbles: true }))
+  await Promise.race([flip, new Promise(resolve => setTimeout(resolve, 500))])
+
+  // The study has moved on, and a and b are both logged
+  expect(s.internals.controller.currentLeaf.id).toEqual('c')
+  expect(a.status).toEqual(Status.locked)
+  expect(b.data.response).toEqual('f')
+  expect(
+    s.internals.controller.global.datastore.data.map(row => row.sender_id),
+  ).toEqual(['a', 'b'])
 })
